@@ -1,11 +1,16 @@
 {
-  "version": "1.5.73",
-  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.73/Aerion-HVAC-Design-Studio-Setup-1.5.73.exe",
-  "sha256": "8ee795718c9239f01c185cb3690a162ee32cd1213630784435c0b4416c7adddd",
-  "size": 130686631,
-  "notes": "Revit add-in: Aerion tab > Aerion IFC to Revit brings in the building (walls, floors, doors, windows, rooms) and connected ducts, fittings and air terminals from an Aerion IFC, so Tab selects a whole duct run. Roof framing now matches the roof: hip and jack rafters, valleys, ridge board, rafters under the sheathing. The IFC export can include the building framing, a ceiling under each room and the roof, and flags ducts that run through joists.",
-  "date": "2026-11-26",
+  "version": "1.5.74",
+  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.74/Aerion-HVAC-Design-Studio-Setup-1.5.74.exe",
+  "sha256": "7d2abedbaa9a4b343685ddff0566ee986ae171269cbf2beb4bcb0870579e170e",
+  "size": 130852381,
+  "notes": "Revit add-in: Aerion IFC to Revit brings the whole building (walls, floors, ceilings with register holes, gable ends, roof, framing, insulation) with connected ducts, and Send to Aerion brings a Revit model into Aerion in one click. Insulation: pick kinds per wall, ceiling and floor; real U-factors, a code check, drawn in 3D and exported. Open .rup project files from another load program. Aerion Commercial: fan static pressure and duct pressure classes, coil checks, 12-month peaks, schedules, energy recovery and economizer checks, VAV box minimums, a sizing report. Cleaner sample jobs.",
+  "date": "2026-12-01",
   "history": [
+    {
+      "version": "1.5.74",
+      "date": "2026-12-01",
+      "notes": "Revit add-in: Aerion IFC to Revit brings the whole building (walls, floors, ceilings with register holes, gable ends, roof, framing, insulation) with connected ducts, and Send to Aerion brings a Revit model into Aerion in one click. Insulation: pick kinds per wall, ceiling and floor; real U-factors, a code check, drawn in 3D and exported. Open .rup project files from another load program. Aerion…"
+    },
     {
       "version": "1.5.73",
       "date": "2026-11-26",
@@ -150,11 +155,6 @@
       "version": "1.5.43",
       "date": "",
       "notes": "Aerion AI token saver"
-    },
-    {
-      "version": "1.5.42",
-      "date": "",
-      "notes": "Add-on customers can use their own AI key"
     }
   ]
 }
