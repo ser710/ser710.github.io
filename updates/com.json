@@ -1,11 +1,16 @@
 {
-  "version": "1.5.74",
-  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.74/Aerion-Commercial-Setup-1.5.74.exe",
-  "sha256": "01b3859c4941f17366515312fcf2373715ccf81aa2c5092b3e7711015dd7c52e",
-  "size": 130858760,
-  "notes": "Revit add-in: Aerion IFC to Revit brings the whole building (walls, floors, ceilings with register holes, gable ends, roof, framing, insulation) with connected ducts, and Send to Aerion brings a Revit model into Aerion in one click. Insulation: pick kinds per wall, ceiling and floor; real U-factors, a code check, drawn in 3D and exported. Open .rup project files from another load program. Aerion Commercial: fan static pressure and duct pressure classes, coil checks, 12-month peaks, schedules, energy recovery and economizer checks, VAV box minimums, a sizing report. Cleaner sample jobs.",
+  "version": "1.5.75",
+  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.75/Aerion-Commercial-Setup-1.5.75.exe",
+  "sha256": "5e19855fccd52cf97f91e15686c1446220930c6e6d04ea2cbfd9418e90b12ce9",
+  "size": 130880576,
+  "notes": "Open project files from another load program (.rup) with everything in them: design conditions, every air handler with its rooms, registers, grilles, ducts, equipment, and the file's loads beside Aerion's. Rooms can hold several wall pieces, each with its own construction.",
   "date": "2026-12-01",
   "history": [
+    {
+      "version": "1.5.75",
+      "date": "2026-12-01",
+      "notes": "Open project files from another load program (.rup) with everything in them: design conditions, every air handler with its rooms, registers, grilles, ducts, equipment, and the file's loads beside Aerion's. Rooms can hold several wall pieces, each with its own construction."
+    },
     {
       "version": "1.5.74",
       "date": "2026-12-01",
@@ -150,11 +155,6 @@
       "version": "1.5.44",
       "date": "",
       "notes": "The scope letter's floor area and load add up"
-    },
-    {
-      "version": "1.5.43",
-      "date": "",
-      "notes": "Aerion AI token saver"
     }
   ]
 }
