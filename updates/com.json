@@ -1,11 +1,16 @@
 {
-  "version": "1.5.75",
-  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.75/Aerion-Commercial-Setup-1.5.75.exe",
-  "sha256": "5e19855fccd52cf97f91e15686c1446220930c6e6d04ea2cbfd9418e90b12ce9",
-  "size": 130880576,
-  "notes": "Open project files from another load program (.rup) with everything in them: design conditions, every air handler with its rooms, registers, grilles, ducts, equipment, and the file's loads beside Aerion's. Rooms can hold several wall pieces, each with its own construction.",
-  "date": "2026-12-01",
+  "version": "1.5.76",
+  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.76/Aerion-Commercial-Setup-1.5.76.exe",
+  "sha256": "512819b497d4ce8e868d9daf78195f0659bf86c33e5c114229759a096076d6fb",
+  "size": 125612073,
+  "notes": "Project files from another load program (.rup): windows, glass doors and skylights now land on the plan where the file draws them, and an imported job can use the file's own construction values while a room is as imported. Glass doors come in as doors, with their shading. Change a room or a window and Aerion goes back to its own method.",
+  "date": "2026-12-09",
   "history": [
+    {
+      "version": "1.5.76",
+      "date": "2026-12-09",
+      "notes": "Project files from another load program (.rup): windows, glass doors and skylights now land on the plan where the file draws them, and an imported job can use the file's own construction values while a room is as imported. Glass doors come in as doors, with their shading. Change a room or a window and Aerion goes back to its own method."
+    },
     {
       "version": "1.5.75",
       "date": "2026-12-01",
@@ -150,11 +155,6 @@
       "version": "1.5.45",
       "date": "",
       "notes": "Ventilation load on the equipment in full; a note for rooms with a load and no outlet"
-    },
-    {
-      "version": "1.5.44",
-      "date": "",
-      "notes": "The scope letter's floor area and load add up"
     }
   ]
 }
