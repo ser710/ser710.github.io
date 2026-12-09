@@ -1,11 +1,16 @@
 {
-  "version": "1.5.76",
-  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.76/Aerion-Commercial-Setup-1.5.76.exe",
-  "sha256": "512819b497d4ce8e868d9daf78195f0659bf86c33e5c114229759a096076d6fb",
-  "size": 125612073,
-  "notes": "Project files from another load program (.rup): windows, glass doors and skylights now land on the plan where the file draws them, and an imported job can use the file's own construction values while a room is as imported. Glass doors come in as doors, with their shading. Change a room or a window and Aerion goes back to its own method.",
+  "version": "1.5.77",
+  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.77/Aerion-Commercial-Setup-1.5.77.exe",
+  "sha256": "5b0ed0911993b884c9ee6496613e99a15d2a7245a60f65ab4472efce0fe60b37",
+  "size": 125619885,
+  "notes": "Wall cooling now goes by what the wall is made of (frame or masonry), the daily range and the design temperature difference, from the ACCA Manual J 7th edition wall table, instead of adding more by which way a wall faces. ICF walls use the masonry value, with a note in the design checks. Cooling loads on new jobs come down a little, most on brick and block houses; check your equipment sizes on open jobs.",
   "date": "2026-12-09",
   "history": [
+    {
+      "version": "1.5.77",
+      "date": "2026-12-09",
+      "notes": "Wall cooling now goes by what the wall is made of (frame or masonry), the daily range and the design temperature difference, from the ACCA Manual J 7th edition wall table, instead of adding more by which way a wall faces. ICF walls use the masonry value, with a note in the design checks. Cooling loads on new jobs come down a little, most on brick and block houses; check your equipment sizes on op…"
+    },
     {
       "version": "1.5.76",
       "date": "2026-12-09",
@@ -150,11 +155,6 @@
       "version": "1.5.46",
       "date": "",
       "notes": "The building's load and each system's load by the same rule (residential)"
-    },
-    {
-      "version": "1.5.45",
-      "date": "",
-      "notes": "Ventilation load on the equipment in full; a note for rooms with a load and no outlet"
     }
   ]
 }

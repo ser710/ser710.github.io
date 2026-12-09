@@ -1,11 +1,16 @@
 {
-  "version": "1.5.76",
-  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.76/Aerion-HVAC-Design-Studio-Setup-1.5.76.exe",
-  "sha256": "9f25de227a4db4bba7580cd69718d6d5731fac12d66b921f1a7ac4422b817269",
-  "size": 125607315,
-  "notes": "Project files from another load program (.rup): windows, glass doors and skylights now land on the plan where the file draws them, and an imported job can use the file's own construction values while a room is as imported. Glass doors come in as doors, with their shading. Change a room or a window and Aerion goes back to its own method.",
+  "version": "1.5.77",
+  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.77/Aerion-HVAC-Design-Studio-Setup-1.5.77.exe",
+  "sha256": "3dc12bf3c0eb53ed56a8e5250e3527d41c5ad358b916131a2b3c734f8c71dcf4",
+  "size": 125615637,
+  "notes": "Wall cooling now goes by what the wall is made of (frame or masonry), the daily range and the design temperature difference, from the ACCA Manual J 7th edition wall table, instead of adding more by which way a wall faces. ICF walls use the masonry value, with a note in the design checks. Cooling loads on new jobs come down a little, most on brick and block houses; check your equipment sizes on open jobs.",
   "date": "2026-12-09",
   "history": [
+    {
+      "version": "1.5.77",
+      "date": "2026-12-09",
+      "notes": "Wall cooling now goes by what the wall is made of (frame or masonry), the daily range and the design temperature difference, from the ACCA Manual J 7th edition wall table, instead of adding more by which way a wall faces. ICF walls use the masonry value, with a note in the design checks. Cooling loads on new jobs come down a little, most on brick and block houses; check your equipment sizes on op…"
+    },
     {
       "version": "1.5.76",
       "date": "2026-12-09",
@@ -150,11 +155,6 @@
       "version": "1.5.46",
       "date": "",
       "notes": "The building's load and each system's load by the same rule (residential)"
-    },
-    {
-      "version": "1.5.45",
-      "date": "",
-      "notes": "Ventilation load on the equipment in full; a note for rooms with a load and no outlet"
     }
   ]
 }
