@@ -1,11 +1,16 @@
 {
-  "version": "1.5.77",
-  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.77/Aerion-Commercial-Setup-1.5.77.exe",
-  "sha256": "5b0ed0911993b884c9ee6496613e99a15d2a7245a60f65ab4472efce0fe60b37",
-  "size": 125619885,
-  "notes": "Wall cooling now goes by what the wall is made of (frame or masonry), the daily range and the design temperature difference, from the ACCA Manual J 7th edition wall table, instead of adding more by which way a wall faces. ICF walls use the masonry value, with a note in the design checks. Cooling loads on new jobs come down a little, most on brick and block houses; check your equipment sizes on open jobs.",
+  "version": "1.5.78",
+  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.78/Aerion-Commercial-Setup-1.5.78.exe",
+  "sha256": "0a5512d0c6c6f86b51f0cd9a415386401ab8ac3e41286300a860036ccf8a946e",
+  "size": 125627108,
+  "notes": "Project files from another load program (.rup): a new switch, Use the file's glass values, on for imported jobs. Windows, glass doors and skylights left as imported use the file's own loads, and each system uses the file's own glass peak, so an imported job matches the file. Change a window, or the glass method or cooling design, and Aerion goes back to its own method for it.",
   "date": "2026-12-09",
   "history": [
+    {
+      "version": "1.5.78",
+      "date": "2026-12-09",
+      "notes": "Project files from another load program (.rup): a new switch, Use the file's glass values, on for imported jobs. Windows, glass doors and skylights left as imported use the file's own loads, and each system uses the file's own glass peak, so an imported job matches the file. Change a window, or the glass method or cooling design, and Aerion goes back to its own method for it."
+    },
     {
       "version": "1.5.77",
       "date": "2026-12-09",
@@ -150,11 +155,6 @@
       "version": "1.5.47",
       "date": "",
       "notes": "Ducts charged where they are; the duct gain settled; inputs checked (residential)"
-    },
-    {
-      "version": "1.5.46",
-      "date": "",
-      "notes": "The building's load and each system's load by the same rule (residential)"
     }
   ]
 }
