@@ -1,11 +1,16 @@
 {
-  "version": "1.5.80",
-  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.80/Aerion-Commercial-Setup-1.5.80.exe",
-  "sha256": "c3a36708857d21eb18ac2703ef9befaa02a0cd04b02f45c872041184b0192f7b",
-  "size": 125645505,
-  "notes": "Every page in the menu is laid out in tidy columns with no big empty gaps, related cards together, dropdowns that show their whole choice, and proper margins on a phone. Looks only: no setting or number changes.",
+  "version": "1.5.81",
+  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.81/Aerion-Commercial-Setup-1.5.81.exe",
+  "sha256": "204e793c9e672f4c69b88d7441fa5344bd6d40be119b6ed4b556d26919185bc0",
+  "size": 125647192,
+  "notes": "The Load calculator keeps the room list in view while you scroll the room editor. Equipment lays its inputs out in two columns and keeps the equipment selection and verdict in view while you change them. The commercial sensible ratio box shows two decimals. Looks only: no setting or result changes.",
   "date": "2026-12-10",
   "history": [
+    {
+      "version": "1.5.81",
+      "date": "2026-12-10",
+      "notes": "The Load calculator keeps the room list in view while you scroll the room editor. Equipment lays its inputs out in two columns and keeps the equipment selection and verdict in view while you change them. The commercial sensible ratio box shows two decimals. Looks only: no setting or result changes."
+    },
     {
       "version": "1.5.80",
       "date": "2026-12-10",
@@ -150,11 +155,6 @@
       "version": "1.5.50",
       "date": "",
       "notes": "Speed, Price book and the Layout 3D view; Inside doors; The Price book agent; Aerion AI with any AI company; Aerion AI agents"
-    },
-    {
-      "version": "1.5.49",
-      "date": "",
-      "notes": "Design checks against sourced rules"
     }
   ]
 }

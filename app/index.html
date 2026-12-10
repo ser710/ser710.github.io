@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0a0b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Aerion"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><script>window.AERION_WEB={"version":"1.5.80","edition":"res","sw":"sw.js"}</script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a0a0b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Aerion"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><script>window.AERION_WEB={"version":"1.5.81","edition":"res","sw":"sw.js"}</script>
 <title>Aerion HVAC Design Studio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -63295,6 +63295,19 @@ void main(){ vec2 q=(gl_FragCoord.xy-uVP.xy)/uVP.zw*2.0-1.0; float r=length(q); 
       Text boxes that cut off a short value (BIM model sizes, payment milestone names, proposal option names) widen.
    6. Phones (375 px): 16 px side gutters on every page and one column; long-form tables on Code check read as stacked
       rows instead of a squeezed five-column table that scrolled sideways.
+   7. The two long working pages (1.5.81) keep their results in view. Load calculator (Spaces): the room list and
+      breakdown stay beside the room editor while you scroll it (pinned under the top bar; a list taller than the
+      window scrolls with the page until its foot reaches the window bottom and comes back as soon as you scroll up);
+      clicking a room brings the editor to its top. Equipment: from 1,040 px of page width the inputs card takes about
+      two thirds with its rows in two columns inside it (when they fit) and the Equipment selection the last third,
+      at least 564 px so its verdict table shows whole; the selection stays in view the same way. In the commercial
+      edition the unit picker (Commercial and hydronic equipment) sits under the inputs when there is room, so the
+      results stay beside it too. The full-width cards that sat under the two columns (Orientation check, Equipment
+      database) stay full width under them, in the same page order. Narrower, the two columns stay as they were (with
+      the side card in view); on a phone one column in page order.
+   8. Commercial Equipment: the Equipment sensible ratio box shows its value to 2 decimals (0.77, not 0.7690763052208835,
+      the rated sensible / total of the unit picked). Display only: the stored value and every result stay as they
+      are until the user types in the box.
    The drawing areas (Layout, Plans & markup) keep their working layout. */
 (function () {
   if (typeof document === "undefined") return;
@@ -63337,14 +63350,25 @@ void main(){ vec2 q=(gl_FragCoord.xy-uVP.xy)/uVP.zw*2.0-1.0; float r=length(q); 
     "table.pl-stk>tbody>tr{padding:8px 0;border-bottom:1px solid var(--line)}" +
     "table.pl-stk>tbody>tr>td{border:0!important;padding:2px 0!important;white-space:normal!important;text-align:left!important}" +
     "table.pl-stk>tbody>tr>td[data-pl]::before{content:attr(data-pl);display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}" +
-    ".tw:has(>table.pl-stk){overflow-x:visible}}";
+    ".tw:has(>table.pl-stk){overflow-x:visible}}" +
+    /* 7: the long pages */
+    ".pl-long>.pl-stick{position:sticky!important;top:var(--pl-top,82px);align-self:start}" +
+    ".pl-long.pl-wide{grid-template-columns:minmax(0,2fr) minmax(564px,1fr)!important}" +
+    ".pl-long .pl-inner>textarea{break-before:avoid;-webkit-column-break-before:avoid}" +
+    ".pl-long.pl-wide>.pl-inner{column-count:2}" +
+    ".pl-long.pl-under{grid-template-rows:auto 1fr}" +
+    ".pl-long.pl-under>.pl-lmain{grid-column:1;grid-row:1}" +
+    ".pl-long.pl-under>.pl-lunder{grid-column:1;grid-row:2;margin-top:0!important;align-self:start}" +
+    ".pl-long.pl-under>.pl-stick,.pl-long.pl-under>.pl-lside{grid-column:2;grid-row:1/span 2}" +
+    ".pl-after{margin-top:18px!important}";
   document.head.appendChild(st);
 
   /* per-container settings; the first match wins. Every other .cols grid in a page gets the plain flow. */
   const CONF = [
     { sel: "#p-layout .cols, #p-markup .cols", skip: true },
-    /* the room list and the room editor, the equipment inputs and selection: a working two-column layout */
-    { sel: "#p-rooms>.cols, #p-equip>.cols", skip: true },
+    /* 7: the room list beside the room editor; the equipment inputs, the unit picker and the selection */
+    { sel: "#p-rooms>.cols", long: { main: "#rm-form", side: ".card:has(> #rm-list)" } },
+    { sel: "#p-equip>.cols", long: { main: "#eq-form", side: "#eq-out", wide: true, under: "#eq-com", underMin: 700 } },
     { sel: "#p-project>.cols", main: "#pj-form", side: "#pj-out", minMain: 1000 },
     { sel: ".mjgrid", min: 560, pass: ["#mj-out"] },
   ];
@@ -63599,6 +63623,116 @@ void main(){ vec2 q=(gl_FragCoord.xy-uVP.xy)/uVP.zw*2.0-1.0; float r=length(q); 
     }
   }
 
+  /* 7: the long pages */
+  const pins = new Set();
+  function barBottom() {
+    const b = document.querySelector("header.bar") || document.querySelector(".bar");
+    if (!b) return 0;
+    const r = b.getBoundingClientRect();
+    return r.height && r.bottom > 0 ? Math.min(r.bottom, 200) : 0;
+  }
+  /* where the side card sits: under the top bar; a card taller than the window moves with the page (both ways) until
+     its foot reaches the window bottom (scrolling down) or its top reaches the top bar (scrolling up) */
+  function pin(el, d) {
+    if (!el.isConnected || !el.classList.contains("pl-stick") || !el.parentElement || !el.parentElement.classList.contains("pl-long")) return;
+    const top = Math.round(barBottom() + GAP);
+    const low = Math.min(top, Math.round(window.innerHeight - el.offsetHeight - GAP));
+    let T = parseFloat(el.dataset.plTop);
+    if (isNaN(T)) T = top;
+    T = Math.max(low, Math.min(top, T - d));
+    if (el.dataset.plTop !== String(T)) {
+      el.dataset.plTop = String(T);
+      el.style.setProperty("--pl-top", T + "px");
+    }
+  }
+  let lastY = window.scrollY;
+  function onScroll() {
+    const y = window.scrollY, d = y - lastY;
+    lastY = y;
+    for (const el of pins) pin(el, d);
+  }
+  function unpin(el) {
+    pins.delete(el);
+    el.classList.remove("pl-stick");
+    el.style.removeProperty("--pl-top");
+    delete el.dataset.plTop;
+  }
+  function longPage(box, c) {
+    const L = c.long;
+    const main = box.querySelector(":scope > " + L.main), side = box.querySelector(":scope > " + L.side);
+    /* (a card popped out to its own window leaves the page as it is) */
+    if (!main || !side) return;
+    box.classList.add("pl-long");
+    main.classList.add("pl-lmain");
+    side.classList.add("pl-lside");
+    const pane = box.parentElement;
+    const under = L.under ? pane.querySelector(L.under) : null;
+    /* the full-width cards under the two columns go right after them (same page order, still full width), so the side
+       card stays beside the tall card and never slides over them */
+    let at = box;
+    while (at.nextElementSibling && at.nextElementSibling.classList.contains("pl-after")) at = at.nextElementSibling;
+    for (const k of [...box.children]) {
+      if (k === main || k === side || k === under || !k.classList.contains("card")) continue;
+      at.after(k);
+      k.classList.add("pl-after");
+      at = k;
+    }
+    const W = box.clientWidth;
+    const wide = !!L.wide && W >= 1040;
+    box.classList.toggle("pl-wide", wide);
+    main.classList.toggle("pl-inner", wide);
+    const h = main.querySelector(":scope > h2");
+    if (h) h.classList.toggle("pl-head", wide);
+    /* the unit picker under the inputs when the inputs column is wide enough for its rows; else back under the page grid */
+    if (under) {
+      const mainW = wide ? (W - GAP) * 2 / 3 : 0;
+      const inGrid = wide && mainW >= (L.underMin || 700) && getComputedStyle(under).display !== "none";
+      if (inGrid && under.parentElement !== box) box.insertBefore(under, side);
+      else if (!inGrid && under.parentElement === box) box.after(under);
+      under.classList.toggle("pl-lunder", inGrid);
+      box.classList.toggle("pl-under", inGrid);
+    }
+    /* the side card stays in view while the two columns stand side by side */
+    const two = Math.abs(side.getBoundingClientRect().left - main.getBoundingClientRect().left) > 4 && getComputedStyle(side).display !== "none";
+    if (two) {
+      side.classList.add("pl-stick");
+      pins.add(side);
+      pin(side, 0);
+    } else unpin(side);
+    for (const el of [...pins]) if (!el.isConnected) pins.delete(el);
+  }
+  /* clicking a room in the list brings the room editor to its top (read before the page draws the list again) */
+  function roomTop(e) {
+    const tr = e.target.closest && e.target.closest('#rm-list tr[data-act="selRoom"]');
+    if (!tr || e.target.closest("button, input, select, a")) return;
+    /* (the page draws the list and the breakdown again just after; on a phone they sit above the editor and move it,
+       so the editor is lined up again while nobody has scrolled since) */
+    let mine = null;
+    const align = (first) => {
+      const f = document.getElementById("rm-form");
+      if (!f || !f.offsetParent) return;
+      if (!first && (mine === null || Math.abs(window.scrollY - mine) > 1)) return;
+      const y = f.getBoundingClientRect().top, top = barBottom() + GAP;
+      if (first ? y < top - 1 || y > window.innerHeight - 120 : Math.abs(y - top) > 1) {
+        window.scrollTo({ top: Math.max(0, window.scrollY + y - top), behavior: "auto" });
+        mine = window.scrollY;
+      }
+    };
+    setTimeout(() => align(true), 0);
+    setTimeout(() => align(false), 150);
+    setTimeout(() => align(false), 400);
+  }
+
+  /* 8: a ratio box that shows the unrounded rating (commercial Equipment sensible ratio) */
+  function roundShown(pane) {
+    for (const i of pane.querySelectorAll('input[type=number][data-p$="q.shr"]')) {
+      if (i === document.activeElement || i.dataset.plRound === "off") continue;
+      const v = i.value;
+      if (!/\.\d{3,}/.test(v) || !isFinite(+v)) continue;
+      i.value = (+v).toFixed(2);
+    }
+  }
+
   let busy = false, queued = false;
   function tidyPane(pane) {
     if (!pane || pane.hidden) return;
@@ -63606,10 +63740,12 @@ void main(){ vec2 q=(gl_FragCoord.xy-uVP.xy)/uVP.zw*2.0-1.0; float r=length(q); 
       const c = conf(box);
       if (c.skip) continue;
       if (!box.offsetParent && getComputedStyle(box).display === "none") continue;
-      if (c.main) mainSide(box, c);
+      if (c.long) longPage(box, c);
+      else if (c.main) mainSide(box, c);
       else flow(box, c);
     }
     if (pane.id === "p-dash") dash(pane);
+    if (pane.id === "p-equip") roundShown(pane);
     /* the drawing areas keep their own toolbars; only the Layout side panel is tidied */
     if (pane.id === "p-markup") return;
     if (pane.id === "p-layout") {
@@ -63637,7 +63773,7 @@ void main(){ vec2 q=(gl_FragCoord.xy-uVP.xy)/uVP.zw*2.0-1.0; float r=length(q); 
     queued = true;
     requestAnimationFrame(() => Promise.resolve().then(tidy));
   }
-  window.AerionPageLayout = { tidy, add, fitSelects, fitRow, textW, soon };
+  window.AerionPageLayout = { tidy, add, fitSelects, fitRow, textW, soon, pin: () => { for (const el of pins) pin(el, 0); } };
 
   function start() {
     tidy();
@@ -63658,7 +63794,9 @@ void main(){ vec2 q=(gl_FragCoord.xy-uVP.xy)/uVP.zw*2.0-1.0; float r=length(q); 
     }).observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
     document.addEventListener("change", (e) => { if (e.target && (e.target.tagName === "SELECT" || e.target.tagName === "INPUT")) soon(); }, true);
     let t;
-    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(tidy, 120); });
+    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(tidy, 120); for (const el of pins) pin(el, 0); });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("click", roomTop, true);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
