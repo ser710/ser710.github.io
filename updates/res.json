@@ -1,11 +1,16 @@
 {
-  "version": "1.5.79",
-  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.79/Aerion-HVAC-Design-Studio-Setup-1.5.79.exe",
-  "sha256": "2ed358ebef6ba48925fc33a6c35cedb13edf7e56ff79dfc3dffd503a460b109b",
-  "size": 125636882,
-  "notes": "Registers and grilles now start at common stock sizes (the smallest that carries the airflow); any size you type stays as you set it, and imported jobs show the file's size for reference. The AI can read registers by their tag again. The Options page is laid out in tidy columns. In jobs imported from another load program's project file, windows, walls and other items using the file's values are tagged 'from file' in the room editor, and more of the file's records are read.",
+  "version": "1.5.80",
+  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.80/Aerion-HVAC-Design-Studio-Setup-1.5.80.exe",
+  "sha256": "6d0673eeded86ad857bc2350b317a14887242d711dc1e74018acae04567bc568",
+  "size": 125640958,
+  "notes": "Every page in the menu is laid out in tidy columns with no big empty gaps, related cards together, dropdowns that show their whole choice, and proper margins on a phone. Looks only: no setting or number changes.",
   "date": "2026-12-10",
   "history": [
+    {
+      "version": "1.5.80",
+      "date": "2026-12-10",
+      "notes": "Every page in the menu is laid out in tidy columns with no big empty gaps, related cards together, dropdowns that show their whole choice, and proper margins on a phone. Looks only: no setting or number changes."
+    },
     {
       "version": "1.5.79",
       "date": "2026-12-10",
@@ -150,11 +155,6 @@
       "version": "1.5.49",
       "date": "",
       "notes": "Design checks against sourced rules"
-    },
-    {
-      "version": "1.5.48",
-      "date": "",
-      "notes": "Commercial rooftop units: capacity checks, sizing figures, the unit's full load, outdoor air shown as used"
     }
   ]
 }

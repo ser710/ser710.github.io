@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="commercial.webmanifest"><meta name="theme-color" content="#0a0a0b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Aerion Com"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-commercial-192.png"><link rel="apple-touch-icon" href="icons/icon-commercial-180.png"><script>window.AERION_WEB={"version":"1.5.79","edition":"com","sw":"sw.js"}</script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="commercial.webmanifest"><meta name="theme-color" content="#0a0a0b"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Aerion Com"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-commercial-192.png"><link rel="apple-touch-icon" href="icons/icon-commercial-180.png"><script>window.AERION_WEB={"version":"1.5.80","edition":"com","sw":"sw.js"}</script>
 <title>Aerion Commercial HVAC Design</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -63265,6 +63265,400 @@ void main(){ vec2 q=(gl_FragCoord.xy-uVP.xy)/uVP.zw*2.0-1.0; float r=length(q); 
   VR.edit = { state: ED, on: (v) => ((ED.on = v == null ? true : !!v), (X.menu.dirty = true)), branchOf, regPlace, checksFor };
 })();
 
+/* aerion-pagelayout.js: one page-layout rule for every page in the sidebar menu (both editions). Looks only: no setting,
+   number or behavior changes. Generalized from the Options page tidy-up (aerion-optlayout.js, 1.5.79).
+   1. Cards in a page grid (.cols) sat in rows as tall as their tallest card, so a short card left a big hole under it
+      (Business: Your firm under the proposal while two columns stood empty; Reports: Operating cost and Print preview
+      each alone in a row of three; Shop and the shop part of Duct sizing). And a full-width card in an auto-fit grid
+      kept every track open, so a page with two side cards had an empty third column (Design conditions, Clients).
+      Every page grid now flows in columns (CSS multi-column, masonry style): each card 18 px under the one above in
+      its column, as many columns as fit (at least 340 px each; 460 on Options and Manual J8) but never more than the
+      cards there are side by side, so no column stands empty. A full-width card still spans the page; a card that is
+      alone between two full-width cards takes the full width too, and when it holds several headed sections (Reports,
+      Print preview) those sections flow in columns inside it. The cards are not moved or drawn again, so the Tab key
+      follows the columns top to bottom, left to right, as they read.
+   2. Design conditions: the long input card takes two thirds of the page with its rows in columns inside it, and the
+      Whole house (Whole building) results take the last third, instead of two narrow columns and an empty one.
+   3. Manual J8: the readiness, data pack, test case and Form J1 cards flow in the same columns as the mode card, so the
+      mode card is no longer alone above a 1,700 px hole.
+   4. Dashboard: a row with one card left (the commercial dashboard has no glass chart) gives it the full row; the
+      experience-level card no longer touches the heading under it.
+   5. A dropdown cut off its own choice (Design conditions "Manual J: hourly", Code check "Automatic (check", Duct
+      design, Reports, Shop labels). In a label-and-control row the control column takes the width of the longest choice
+      (or at least of the chosen one); when even that does not fit the words go above it; on a phone it uses the page's
+      text font, a size smaller if need be. A dropdown outside such a row gets at least the width of its choice.
+      Text boxes that cut off a short value (BIM model sizes, payment milestone names, proposal option names) widen.
+   6. Phones (375 px): 16 px side gutters on every page and one column; long-form tables on Code check read as stacked
+      rows instead of a squeezed five-column table that scrolled sideways.
+   The drawing areas (Layout, Plans & markup) keep their working layout. */
+(function () {
+  if (typeof document === "undefined") return;
+  const GAP = 18;
+  const st = document.createElement("style");
+  st.id = "pagelayout-css";
+  st.textContent =
+    /* 1: column flow */
+    ".pl-cols{display:block!important;column-gap:18px}" +
+    ".pl-cols>.pl-it,.pl-cols>.pl-pass>.pl-it{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 18px!important;min-width:0}" +
+    ".pl-cols>.card.pl-it,.pl-cols>.pl-pass>.card.pl-it{display:flow-root}" +
+    ".pl-cols>.pl-pass{display:contents!important}" +
+    ".pl-cols>.pl-span,.pl-cols>.pl-pass>.pl-span{column-span:all;-webkit-column-span:all}" +
+    ".pl-cols>[hidden],.pl-cols>.pl-pass>[hidden]{display:none!important}" +
+    /* sections inside a card flowing in columns */
+    ".pl-inner{column-width:300px;column-gap:24px}" +
+    ".pl-inner>*{break-inside:avoid;-webkit-column-break-inside:avoid}" +
+    ".pl-inner>h2,.pl-inner>h3{break-after:avoid;-webkit-column-break-after:avoid}" +
+    ".pl-inner>.pl-head{column-span:all;-webkit-column-span:all}" +
+    ".pl-inner>h2:not(.pl-head):not(:first-of-type){margin-top:12px}" +
+    ".pl-inner>.fwbt{break-inside:auto}" +
+    /* 2: main + side */
+    ".pl-main{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr)!important;gap:18px!important;align-items:start}" +
+    ".pl-main>.pl-span{grid-column:1/-1}" +
+    /* 4 */
+    ".dgrid>.pl-full{grid-column:1/-1}" +
+    "#p-dash>.card+.dhead{margin-top:18px}" +
+    /* 5: label-and-control rows */
+    ".f.pl-fit{grid-template-columns:minmax(0,1fr) var(--pl-sel)!important}" +
+    ".f.pl-fit>select{min-width:0!important;width:100%!important;max-width:100%!important}" +
+    ".f.pl-stack{grid-template-columns:minmax(0,1fr)!important}" +
+    ".f.pl-stack>select{min-width:0!important;width:100%!important;max-width:100%!important}" +
+    "select.pl-tight{font-family:inherit!important}" +
+    ".f.pl-two{grid-column:span 2}" +
+    /* 6 */
+    "@media (max-width:600px){main>.pane:not(#p-layout):not(#p-markup){padding-inline:2px}" +
+    ".pl-cols{column-count:1!important}" +
+    "table.pl-stk,table.pl-stk>tbody,table.pl-stk>tbody>tr,table.pl-stk>tbody>tr>td{display:block;width:auto!important}" +
+    "table.pl-stk>thead,table.pl-stk>tbody>tr:first-child:has(>th){display:none!important}" +
+    "table.pl-stk>tbody>tr{padding:8px 0;border-bottom:1px solid var(--line)}" +
+    "table.pl-stk>tbody>tr>td{border:0!important;padding:2px 0!important;white-space:normal!important;text-align:left!important}" +
+    "table.pl-stk>tbody>tr>td[data-pl]::before{content:attr(data-pl);display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}" +
+    ".tw:has(>table.pl-stk){overflow-x:visible}}";
+  document.head.appendChild(st);
+
+  /* per-container settings; the first match wins. Every other .cols grid in a page gets the plain flow. */
+  const CONF = [
+    { sel: "#p-layout .cols, #p-markup .cols", skip: true },
+    /* the room list and the room editor, the equipment inputs and selection: a working two-column layout */
+    { sel: "#p-rooms>.cols, #p-equip>.cols", skip: true },
+    { sel: "#p-project>.cols", main: "#pj-form", side: "#pj-out", minMain: 1000 },
+    { sel: ".mjgrid", min: 560, pass: ["#mj-out"] },
+  ];
+  /* settings another module adds (Options) */
+  function add(c) { CONF.unshift(c); soon(); }
+  function conf(el) {
+    for (const c of CONF) if (el.matches(c.sel)) return c;
+    return {};
+  }
+
+  const shown = (e) => !e.hidden && getComputedStyle(e).display !== "none";
+  function spans(e) {
+    if (e.classList.contains("wide")) return true;
+    const cs = getComputedStyle(e);
+    const a = cs.gridColumnStart, b = cs.gridColumnEnd;
+    return (a === "1" && b === "-1") || /span/.test(a + " " + b);
+  }
+  function headed(card) {
+    let n = 0;
+    for (const k of card.children) if (k.tagName === "H2" || k.tagName === "H3") n++;
+    return n >= 3;
+  }
+
+  /* 1 and 3: the column flow */
+  function flow(box, c) {
+    const pass = c.pass ? c.pass.map((s) => box.querySelector(":scope > " + s)).filter(Boolean) : [];
+    if (!box.classList.contains("pl-cols")) {
+      /* the spacing under the grid stays what it was (the last card brings its own 18 px now) */
+      const mb = parseFloat(getComputedStyle(box).marginBottom) || 0;
+      box.dataset.plMb = String(mb);
+      box.style.setProperty("margin-bottom", mb - GAP + "px", "important");
+      box.classList.add("pl-cols");
+    }
+    /* a wrapper that only groups cards (display: contents, or named in the settings) lets its cards flow with the others */
+    for (const k of box.children) k.classList.toggle("pl-pass", pass.includes(k) || (k.classList.contains("pl-pass") && !k.classList.contains("card")) || getComputedStyle(k).display === "contents");
+    const items = [];
+    for (const k of box.children) {
+      if (k.classList.contains("pl-pass") || getComputedStyle(k).display === "contents") {
+        for (const g of k.children) items.push(g);
+      } else items.push(k);
+    }
+    /* full-width cards (recorded before the grid went away: the grid-column of a card keeps its value) */
+    const segs = [[]];
+    const vis = [];
+    for (const it of items) {
+      it.classList.add("pl-it");
+      if (!shown(it) || (!it.offsetHeight && !it.getClientRects().length)) continue;
+      const keep = c.keep && c.keep.some((s) => it.matches(s));
+      const wide = !keep && spans(it);
+      it.classList.toggle("pl-span", wide);
+      it.classList.remove("pl-lone");
+      vis.push(it);
+      if (wide) segs.push([]);
+      else segs[segs.length - 1].push(it);
+    }
+    const W = box.clientWidth;
+    const min = c.min || 340;
+    const fit = Math.max(1, Math.floor((W + GAP) / (min + GAP)));
+    const most = Math.max(1, ...segs.map((s) => s.length));
+    const n = Math.min(fit, most);
+    /* a card alone between two full-width ones takes the full width; its own headed sections then flow in columns */
+    for (const s of segs) {
+      if (n > 1 && s.length === 1) {
+        s[0].classList.add("pl-span", "pl-lone");
+      }
+    }
+    for (const it of items) {
+      const inner = it.classList.contains("pl-lone") && it.classList.contains("card") && headed(it);
+      it.classList.toggle("pl-inner", inner);
+    }
+    if (box.style.columnCount !== String(n)) box.style.columnCount = String(n);
+    /* the browser balances the columns and may leave the last one empty: then use one column fewer (wider cards) */
+    for (let k = n, i = 0; k > 1 && i < 3; i++) {
+      const xs = new Set();
+      for (const it of vis) if (!it.classList.contains("pl-span")) xs.add(Math.round(it.getBoundingClientRect().left));
+      if (!xs.size || xs.size >= k) break;
+      k = xs.size;
+      box.style.columnCount = String(k);
+    }
+  }
+
+  /* 2: main + side */
+  function mainSide(box, c) {
+    const main = box.querySelector(":scope > " + c.main), side = box.querySelector(":scope > " + c.side);
+    const W = box.clientWidth;
+    const on = !!(main && side && W >= (c.minMain || 1000));
+    box.classList.toggle("pl-main", on);
+    if (main) {
+      main.classList.toggle("pl-inner", on);
+      const h = main.querySelector(":scope > h2");
+      if (h) h.classList.toggle("pl-head", on);
+    }
+    for (const k of box.children) k.classList.toggle("pl-span", on && k !== main && k !== side && spans(k));
+    if (!on) {
+      box.classList.remove("pl-main");
+      flow(box, c);
+    } else if (box.classList.contains("pl-cols")) {
+      box.classList.remove("pl-cols");
+      box.style.removeProperty("column-count");
+      if (box.dataset.plMb !== undefined) box.style.removeProperty("margin-bottom");
+    }
+  }
+
+  /* 4: dashboard rows */
+  function dash(pane) {
+    for (const g of pane.querySelectorAll(".dgrid")) {
+      const kids = [...g.children].filter((k) => k.classList.contains("card"));
+      const vis = kids.filter(shown);
+      for (const k of kids) k.classList.toggle("pl-full", vis.length === 1 && k === vis[0] && getComputedStyle(g).gridTemplateColumns.split(" ").length > 1);
+    }
+  }
+
+  /* 5: controls that cut off their text; measured in a hidden span with the control's own font */
+  let ms;
+  function textW(t, cs) {
+    if (!ms) {
+      ms = document.createElement("span");
+      ms.setAttribute("aria-hidden", "true");
+      ms.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;padding:0;border:0";
+      document.body.appendChild(ms);
+    }
+    for (const k of ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "fontStretch", "fontVariant", "textTransform"]) ms.style[k] = cs[k];
+    ms.textContent = t;
+    return ms.getBoundingClientRect().width;
+  }
+  function padOf(cs, arrow) {
+    return parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth) + (arrow ? 6 : 2);
+  }
+  function fitRow(s) {
+    const row = s.parentElement;
+    s.classList.remove("pl-tight");
+    s.style.removeProperty("font-size");
+    row.classList.remove("pl-two");
+    const cs = getComputedStyle(s);
+    let wide = 0;
+    for (const o of s.options) wide = Math.max(wide, textW(o.text, cs));
+    const o = s.options[s.selectedIndex];
+    const pad = padOf(cs, true);
+    const ow = o ? textW(o.text, cs) : 0;
+    const rs = getComputedStyle(row);
+    const innerOf = () => row.clientWidth - parseFloat(rs.paddingLeft) - parseFloat(rs.paddingRight);
+    /* a row in a grid of rows (Insulation) that cannot show its choice even a size smaller takes two cells */
+    const pg = row.parentElement && getComputedStyle(row.parentElement);
+    if (pg && pg.display.includes("grid") && pg.gridTemplateColumns.split(" ").length > 1 && ow * (11 / parseFloat(cs.fontSize)) * 0.94 + pad > innerOf()) row.classList.add("pl-two");
+    const inner = innerOf();
+    const room = inner * 0.66 - (parseFloat(rs.columnGap) || 0);
+    const chosen = Math.ceil(ow + pad);
+    const need = Math.max(chosen, Math.min(Math.ceil(wide + pad), Math.floor(room)));
+    const stack = chosen > room;
+    const tight = stack && chosen > inner;
+    if (tight) {
+      s.classList.add("pl-tight");
+      const f = parseFloat(cs.fontSize), w2 = textW(o.text, getComputedStyle(s)) + pad;
+      if (w2 > inner) s.style.setProperty("font-size", Math.max(window.innerWidth <= 600 ? 10 : 11, Math.floor((f * (inner - pad)) / (w2 - pad) * 2) / 2) + "px", "important");
+    }
+    const v = Math.max(need, 92) + "px";
+    if (row.classList.contains("pl-stack") !== stack) row.classList.toggle("pl-stack", stack);
+    if (row.classList.contains("pl-fit") === stack) row.classList.toggle("pl-fit", !stack);
+    if (!stack && row.style.getPropertyValue("--pl-sel") !== v) row.style.setProperty("--pl-sel", v);
+  }
+  function fitFree(s) {
+    const o = s.options[s.selectedIndex];
+    if (!o) return;
+    s.classList.remove("pl-tight");
+    s.style.removeProperty("font-size");
+    let cs = getComputedStyle(s);
+    const pad = padOf(cs, cs.appearance !== "none") + (cs.appearance === "none" ? 0 : 18);
+    const need = Math.ceil(textW(o.text, cs) + pad);
+    const cur = s.getBoundingClientRect().width;
+    const had = s.dataset.plMin !== undefined;
+    if (need <= cur + 0.5 && !had) return;
+    /* no wider than the inside of the card (or the page) it sits in */
+    const box = s.closest(".card") || s.closest(".pane");
+    const bs = box && getComputedStyle(box);
+    const cap = box ? box.clientWidth - parseFloat(bs.paddingLeft) - parseFloat(bs.paddingRight) : need;
+    const v = Math.min(need, cap);
+    if (s.dataset.plNo === "1") return;
+    /* in a table, only when the table still fits its box (a wider dropdown must not push other columns off) */
+    const tb = s.closest("table");
+    const wrap = tb && tb.parentElement;
+    const over = () => tb && wrap && tb.getBoundingClientRect().width > wrap.clientWidth + 1;
+    const was = over();
+    s.dataset.plMin = String(v);
+    s.style.setProperty("min-width", v + "px");
+    if (tb && !was && over()) {
+      s.style.removeProperty("min-width");
+      delete s.dataset.plMin;
+      s.dataset.plNo = "1";
+      return;
+    }
+    /* still too long for the card: the page's text font, a size smaller if need be */
+    if (need > cap + 0.5) {
+      s.classList.add("pl-tight");
+      cs = getComputedStyle(s);
+      const f = parseFloat(cs.fontSize), w2 = textW(o.text, cs);
+      if (w2 + pad > cap) s.style.setProperty("font-size", Math.max(window.innerWidth <= 600 ? 10 : 11, Math.floor((f * (cap - pad)) / w2 * 2) / 2) + "px", "important");
+    }
+  }
+  function fitInput(i) {
+    const t = i.value;
+    if (!t || t.length > 32) return;
+    const cur = i.getBoundingClientRect().width;
+    let need;
+    if (i.type === "number") {
+      const cs = getComputedStyle(i);
+      need = Math.ceil(textW(t, cs) + padOf(cs, false) + 18);
+    } else {
+      /* the browser's own measure: the text is wider than the box */
+      if (i.scrollWidth <= i.clientWidth + 1) return;
+      need = Math.ceil(cur + i.scrollWidth - i.clientWidth + 4);
+    }
+    if (need <= cur + 0.5) return;
+    /* in a row that wraps (payment milestones), the name takes its own line and the rest goes under it */
+    const pr = i.parentElement && getComputedStyle(i.parentElement);
+    if (pr && pr.display.includes("flex") && pr.flexWrap === "wrap") {
+      i.style.setProperty("flex", "1 1 100%");
+      return;
+    }
+    const box = i.closest(".card") || i.closest(".pane");
+    const cap = box ? Math.min(box.clientWidth - 24, 360) : need;
+    const v = Math.min(need, cap);
+    if (v <= cur + 0.5) return;
+    i.style.setProperty("min-width", v + "px");
+  }
+  function fitSelects(root) {
+    for (const s of root.querySelectorAll("select")) {
+      if (!s.offsetParent || s.closest(".pl-nofit")) continue;
+      const row = s.parentElement;
+      if (row && row.classList.contains("f") && getComputedStyle(row).display === "grid") fitRow(s);
+      else if (!s.multiple && !(+s.size > 1)) fitFree(s);
+    }
+  }
+  /* text boxes that hold a short word or number and cut it off */
+  const INPUTS = "#bim-gen input:not([type=checkbox]), #biz-body input[type=text], #biz-body input:not([type]), #p-report .t input:not([type=checkbox]), #p-sched #sc-info input";
+  function fitInputs(root) {
+    for (const i of root.querySelectorAll(INPUTS)) if (i.offsetParent) fitInput(i);
+  }
+
+  /* 6: long-form tables on a phone read as stacked rows */
+  const STACK = "#p-code table.t";
+  function stackTables(pane) {
+    if (window.innerWidth > 600) return;
+    for (const t of pane.querySelectorAll(STACK)) {
+      const heads = [...t.querySelectorAll(":scope > thead th, :scope > tbody > tr:first-child > th")].map((h) => h.textContent.trim());
+      if (!heads.length || t.rows.length < 2) continue;
+      t.classList.add("pl-stk");
+      for (const tr of t.tBodies[0] ? t.tBodies[0].rows : []) {
+        [...tr.cells].forEach((td, i) => {
+          if (td.tagName === "TD" && heads[i] && !td.hasAttribute("data-pl") && i > 0) td.setAttribute("data-pl", heads[i]);
+        });
+      }
+    }
+  }
+
+  let busy = false, queued = false;
+  function tidyPane(pane) {
+    if (!pane || pane.hidden) return;
+    for (const box of pane.querySelectorAll(".cols, .mjgrid")) {
+      const c = conf(box);
+      if (c.skip) continue;
+      if (!box.offsetParent && getComputedStyle(box).display === "none") continue;
+      if (c.main) mainSide(box, c);
+      else flow(box, c);
+    }
+    if (pane.id === "p-dash") dash(pane);
+    /* the drawing areas keep their own toolbars; only the Layout side panel is tidied */
+    if (pane.id === "p-markup") return;
+    if (pane.id === "p-layout") {
+      const side = pane.querySelector("#side");
+      if (side) fitSelects(side);
+      return;
+    }
+    fitSelects(pane);
+    fitInputs(pane);
+    stackTables(pane);
+  }
+  function tidy() {
+    queued = false;
+    if (busy) return;
+    busy = true;
+    try {
+      for (const pane of document.querySelectorAll("main > .pane")) if (!pane.hidden) tidyPane(pane);
+    } catch (e) {
+      console.warn("page layout:", e);
+    }
+    busy = false;
+  }
+  function soon() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => Promise.resolve().then(tidy));
+  }
+  window.AerionPageLayout = { tidy, add, fitSelects, fitRow, textW, soon };
+
+  function start() {
+    tidy();
+    const main = document.querySelector("main") || document.body;
+    /* new cards, a page shown or hidden; the drawing areas redraw all the time and are left out */
+    new MutationObserver((recs) => {
+      if (busy) return;
+      for (const r of recs) {
+        const t = r.target;
+        if (r.type === "attributes") {
+          if (t.classList && (t.classList.contains("pane") || t.classList.contains("card"))) { soon(); return; }
+          continue;
+        }
+        if (!t.closest || t.closest("#p-markup, #p-layout .lay > :first-child, svg")) continue;
+        soon();
+        return;
+      }
+    }).observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    document.addEventListener("change", (e) => { if (e.target && (e.target.tagName === "SELECT" || e.target.tagName === "INPUT")) soon(); }, true);
+    let t;
+    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(tidy, 120); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+
 /* aerion-optlayout.js: the Options page reads as one packed layout (both editions). Looks only; no setting changes.
    1. The cards sat in a grid whose rows were as tall as their tallest card, so a short card (Updates, Link with my
       phone or tablet) left a big hole under it and the next row started far below. The cards now flow in columns
@@ -63284,31 +63678,19 @@ void main(){ vec2 q=(gl_FragCoord.xy-uVP.xy)/uVP.zw*2.0-1.0; float r=length(q); 
       the words go above and the dropdown takes the full row (and, if it is still too long for the row on a phone, it
       uses the page's text font, which is narrower than the code font, a size smaller if need be, down to 11 px).
    5. On a phone the page has 16 px side gutters and one column, with no sideways scroll.
-   6. Code data: the review dates ran off the card ("May 19, 2027 (every"); they wrap now. */
+   6. Code data: the review dates ran off the card ("May 19, 2027 (every"); they wrap now.
+   Since the all-pages tidy-up, the column flow (1), the dropdown fitting (4) and the phone gutters (5) are the shared
+   page-layout rule in aerion-pagelayout.js; this module gives it the Options settings (460 px columns, License stays in
+   a column) and keeps the card order (2), the plan line (3) and the code data dates (6). */
 (function () {
   if (typeof document === "undefined") return;
   const st = document.createElement("style");
   st.id = "optlayout-css";
   st.textContent =
-    /* 1 */
-    "#opt-body.optcols{display:block!important;column-width:460px;column-gap:18px}" +
-    "#opt-body.optcols>*{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 18px!important;display:block}" +
-    "#opt-body.optcols>.card{display:flow-root}" +
-    "#opt-body.optcols>.card.wide{column-span:all;-webkit-column-span:all}" +
-    "#opt-body.optcols>#lic-card{column-span:none;-webkit-column-span:none}" +
-    "#opt-body.optcols>[hidden]{display:none!important}" +
     /* 3 */
     "#lic-card>#ol-plan{margin:-2px 0 8px}" +
-    /* 4 */
-    "#opt-body .f.ol-fit{grid-template-columns:minmax(0,1fr) var(--ol-sel)!important}" +
-    "#opt-body .f.ol-fit>select{min-width:0!important;width:100%!important;max-width:100%!important}" +
-    "#opt-body .f.ol-stack{grid-template-columns:minmax(0,1fr)!important}" +
-    "#opt-body .f.ol-stack>select{min-width:0!important;width:100%!important;max-width:100%!important}" +
-    "#opt-body .f.ol-stack>select.ol-tight{font-family:inherit!important}" +
     /* 6 */
-    "#cc-card .t th,#cc-card .t td{white-space:normal}" +
-    /* 5 */
-    "@media (max-width:600px){#p-options{padding-inline:2px}#opt-body.optcols{column-width:auto;column-count:1}}";
+    "#cc-card .t th,#cc-card .t td{white-space:normal}";
   document.head.appendChild(st);
 
   /* 2: card order, by id or by the heading's own words */
@@ -63388,55 +63770,6 @@ void main(){ vec2 q=(gl_FragCoord.xy-uVP.xy)/uVP.zw*2.0-1.0; float r=length(q); 
     if (keep && document.activeElement !== keep) try { keep.focus({ preventScroll: true }); } catch (e) {}
   }
 
-  /* 4: dropdowns as wide as their longest choice */
-  /* measured in a hidden span with the dropdown's own font (a canvas does not resolve every font the page uses) */
-  let ms;
-  function textW(t, cs) {
-    if (!ms) {
-      ms = document.createElement("span");
-      ms.setAttribute("aria-hidden", "true");
-      ms.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre;padding:0;border:0";
-      document.body.appendChild(ms);
-    }
-    for (const k of ["fontFamily", "fontSize", "fontWeight", "fontStyle", "letterSpacing", "fontStretch", "fontVariant", "textTransform"]) ms.style[k] = cs[k];
-    ms.textContent = t;
-    return ms.getBoundingClientRect().width;
-  }
-  function fitSelects(body) {
-    for (const s of body.querySelectorAll("select")) {
-      const row = s.parentElement;
-      if (!row || !row.classList.contains("f") || !s.offsetParent) continue;
-      if (getComputedStyle(row).display !== "grid") continue;
-      /* measured in its usual font (the class comes back below when it is still needed) */
-      s.classList.remove("ol-tight");
-      s.style.removeProperty("font-size");
-      const cs = getComputedStyle(s);
-      let wide = 0;
-      for (const o of s.options) wide = Math.max(wide, textW(o.text, cs));
-      const o = s.options[s.selectedIndex];
-      const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth) + 6;
-      const rs = getComputedStyle(row);
-      const inner = row.clientWidth - parseFloat(rs.paddingLeft) - parseFloat(rs.paddingRight);
-      const room = inner * 0.66 - (parseFloat(rs.columnGap) || 0);
-      /* the longest choice when it fits in 60% of the row, else at least the chosen one */
-      const chosen = Math.ceil((o ? textW(o.text, cs) : 0) + pad);
-      const need = Math.max(chosen, Math.min(Math.ceil(wide + pad), Math.floor(room)));
-      const stack = chosen > room;
-      /* stacked and still too long (a phone): the page's own text font, which is narrower than the code font */
-      const tight = stack && chosen > inner;
-      if (tight) {
-        s.classList.add("ol-tight");
-        /* still longer than the row in the text font: a size smaller, down to 11 px */
-        const f = parseFloat(cs.fontSize), w2 = textW(o.text, cs) + pad;
-        if (w2 > inner) s.style.setProperty("font-size", Math.max(11, Math.floor((f * (inner - pad)) / (w2 - pad) * 2) / 2) + "px", "important");
-      }
-      const v = Math.max(need, 92) + "px";
-      if (row.classList.contains("ol-stack") !== stack) row.classList.toggle("ol-stack", stack);
-      if (row.classList.contains("ol-fit") === stack) row.classList.toggle("ol-fit", !stack);
-      if (!stack && row.style.getPropertyValue("--ol-sel") !== v) row.style.setProperty("--ol-sel", v);
-    }
-  }
-
   let busy = false, queued = false;
   function tidy() {
     queued = false;
@@ -63446,8 +63779,6 @@ void main(){ vec2 q=(gl_FragCoord.xy-uVP.xy)/uVP.zw*2.0-1.0; float r=length(q); 
     try {
       planLine(body);
       order(body);
-      const pane = document.getElementById("p-options");
-      if (pane && !pane.hidden) fitSelects(body);
     } catch (e) {
       console.warn("options layout:", e);
     }
@@ -63459,18 +63790,14 @@ void main(){ vec2 q=(gl_FragCoord.xy-uVP.xy)/uVP.zw*2.0-1.0; float r=length(q); 
     Promise.resolve().then(tidy);
   }
   window.AerionOptLayout = { tidy, rank, title };
+  /* 1, 4, 5: the shared page-layout rule, with the Options settings */
+  if (window.AerionPageLayout) AerionPageLayout.add({ sel: "#opt-body", min: 460, keep: ["#lic-card"] });
 
   function start() {
     const body = document.getElementById("opt-body");
     if (!body) return;
     tidy();
-    new MutationObserver(soon).observe(body, { childList: true, subtree: true });
-    const pane = document.getElementById("p-options");
-    if (pane) new MutationObserver(soon).observe(pane, { attributes: true, attributeFilter: ["hidden"] });
-    body.addEventListener("change", (e) => { if (e.target && e.target.tagName === "SELECT") soon(); });
-    let t;
-    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(tidy, 120); });
-    if (typeof ResizeObserver === "function") new ResizeObserver(() => soon()).observe(body);
+    new MutationObserver(soon).observe(body, { childList: true });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
