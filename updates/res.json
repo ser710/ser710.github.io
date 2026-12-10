@@ -1,11 +1,16 @@
 {
-  "version": "1.5.78",
-  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.78/Aerion-HVAC-Design-Studio-Setup-1.5.78.exe",
-  "sha256": "7ed969312a281d38653fbb392693d3bb773801795ab8fd6c7374d126a51a0ddb",
-  "size": 125622177,
-  "notes": "Project files from another load program (.rup): a new switch, Use the file's glass values, on for imported jobs. Windows, glass doors and skylights left as imported use the file's own loads, and each system uses the file's own glass peak, so an imported job matches the file. Change a window, or the glass method or cooling design, and Aerion goes back to its own method for it.",
-  "date": "2026-12-09",
+  "version": "1.5.79",
+  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.79/Aerion-HVAC-Design-Studio-Setup-1.5.79.exe",
+  "sha256": "2ed358ebef6ba48925fc33a6c35cedb13edf7e56ff79dfc3dffd503a460b109b",
+  "size": 125636882,
+  "notes": "Registers and grilles now start at common stock sizes (the smallest that carries the airflow); any size you type stays as you set it, and imported jobs show the file's size for reference. The AI can read registers by their tag again. The Options page is laid out in tidy columns. In jobs imported from another load program's project file, windows, walls and other items using the file's values are tagged 'from file' in the room editor, and more of the file's records are read.",
+  "date": "2026-12-10",
   "history": [
+    {
+      "version": "1.5.79",
+      "date": "2026-12-10",
+      "notes": "Registers and grilles now start at common stock sizes (the smallest that carries the airflow); any size you type stays as you set it, and imported jobs show the file's size for reference. The AI can read registers by their tag again. The Options page is laid out in tidy columns. In jobs imported from another load program's project file, windows, walls and other items using the file's values are t…"
+    },
     {
       "version": "1.5.78",
       "date": "2026-12-09",
@@ -150,11 +155,6 @@
       "version": "1.5.48",
       "date": "",
       "notes": "Commercial rooftop units: capacity checks, sizing figures, the unit's full load, outdoor air shown as used"
-    },
-    {
-      "version": "1.5.47",
-      "date": "",
-      "notes": "Ducts charged where they are; the duct gain settled; inputs checked (residential)"
     }
   ]
 }
