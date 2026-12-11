@@ -1,11 +1,16 @@
 {
-  "version": "1.5.81",
-  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.81/Aerion-HVAC-Design-Studio-Setup-1.5.81.exe",
-  "sha256": "26d8a7cffa851b4e61bb04640a3acd82ae73037b5b9c80c8ce796f7a13cbf60b",
-  "size": 125642976,
-  "notes": "The Load calculator keeps the room list in view while you scroll the room editor. Equipment lays its inputs out in two columns and keeps the equipment selection and verdict in view while you change them. The commercial sensible ratio box shows two decimals. Looks only: no setting or result changes.",
-  "date": "2026-12-10",
+  "version": "1.5.82",
+  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.82/Aerion-HVAC-Design-Studio-Setup-1.5.82.exe",
+  "sha256": "04c32922dc9e80733c83964357e649a9744f6bdd89419d397a12d1d05bb2974d",
+  "size": 125650250,
+  "notes": "Commercial: a sensible ratio or capacity percent you type for a rooftop unit now stays (with Use rating to go back), and the equipment verdict, the latent check and the Rooftop units table use it. On a laptop the unit picker keeps the selection in view, the Rooftop units table fits, and table dropdowns show their whole choice. Results without typed values are unchanged.",
+  "date": "2026-12-11",
   "history": [
+    {
+      "version": "1.5.82",
+      "date": "2026-12-11",
+      "notes": "Commercial: a sensible ratio or capacity percent you type for a rooftop unit now stays (with Use rating to go back), and the equipment verdict, the latent check and the Rooftop units table use it. On a laptop the unit picker keeps the selection in view, the Rooftop units table fits, and table dropdowns show their whole choice. Results without typed values are unchanged."
+    },
     {
       "version": "1.5.81",
       "date": "2026-12-10",
@@ -150,11 +155,6 @@
       "version": "1.5.51",
       "date": "",
       "notes": "A snipping tool in Plans & markup, and the AI on this PC takes \"chicken scoot\"; Commercial loads use ASHRAE's radiant time series tables; The license key stays put between starts"
-    },
-    {
-      "version": "1.5.50",
-      "date": "",
-      "notes": "Speed, Price book and the Layout 3D view; Inside doors; The Price book agent; Aerion AI with any AI company; Aerion AI agents"
     }
   ]
 }
