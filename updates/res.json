@@ -1,11 +1,16 @@
 {
-  "version": "1.5.82",
-  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.82/Aerion-HVAC-Design-Studio-Setup-1.5.82.exe",
-  "sha256": "04c32922dc9e80733c83964357e649a9744f6bdd89419d397a12d1d05bb2974d",
-  "size": 125650250,
-  "notes": "Commercial: a sensible ratio or capacity percent you type for a rooftop unit now stays (with Use rating to go back), and the equipment verdict, the latent check and the Rooftop units table use it. On a laptop the unit picker keeps the selection in view, the Rooftop units table fits, and table dropdowns show their whole choice. Results without typed values are unchanged.",
-  "date": "2026-12-11",
+  "version": "1.5.83",
+  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.83/Aerion-HVAC-Design-Studio-Setup-1.5.83.exe",
+  "sha256": "e3c470b3944322b2a1ca867df68706dcdb75a050d89f9ac68d49c47235028d7c",
+  "size": 125713083,
+  "notes": "ENERGY STAR: tick a home as ENERGY STAR and Code check shows the HVAC Design Report's designer items (ventilation, design temperatures, loads, equipment sizing, ducts) as met, not met or needing your entry; Reports prints a data sheet in the report's order. Equipment shows whether the unit meets the ENERGY STAR criteria (both editions). New trial export: a .rup project file for another load program (residential; not yet opened in that program).",
+  "date": "2026-12-18",
   "history": [
+    {
+      "version": "1.5.83",
+      "date": "2026-12-18",
+      "notes": "ENERGY STAR: tick a home as ENERGY STAR and Code check shows the HVAC Design Report's designer items (ventilation, design temperatures, loads, equipment sizing, ducts) as met, not met or needing your entry; Reports prints a data sheet in the report's order. Equipment shows whether the unit meets the ENERGY STAR criteria (both editions). New trial export: a .rup project file for another load progr…"
+    },
     {
       "version": "1.5.82",
       "date": "2026-12-11",
@@ -150,11 +155,6 @@
       "version": "1.5.52",
       "date": "",
       "notes": "Rotate tool on the Layout (any angle)"
-    },
-    {
-      "version": "1.5.51",
-      "date": "",
-      "notes": "A snipping tool in Plans & markup, and the AI on this PC takes \"chicken scoot\"; Commercial loads use ASHRAE's radiant time series tables; The license key stays put between starts"
     }
   ]
 }
