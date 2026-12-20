@@ -1,11 +1,16 @@
 {
-  "version": "1.5.83",
-  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.83/Aerion-Commercial-Setup-1.5.83.exe",
-  "sha256": "17ca99ce5820d188f2fffeacaf737e032ef5f79659a56099cabd3dbdedbe3e99",
-  "size": 125717164,
-  "notes": "ENERGY STAR: tick a home as ENERGY STAR and Code check shows the HVAC Design Report's designer items (ventilation, design temperatures, loads, equipment sizing, ducts) as met, not met or needing your entry; Reports prints a data sheet in the report's order. Equipment shows whether the unit meets the ENERGY STAR criteria (both editions). New trial export: a .rup project file for another load program (residential; not yet opened in that program).",
-  "date": "2026-12-18",
+  "version": "1.5.84",
+  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.84/Aerion-Commercial-Setup-1.5.84.exe",
+  "sha256": "0c5a76e89cc5bfd25f5c0e33e2bdc58f15dbc2e5b9807fcb8239a92f42cbb67b",
+  "size": 125734267,
+  "notes": "A .rup file written by Aerion now carries the whole drawing: room outlines and walls, windows, doors and skylights on their walls, registers and grilles, ducts with their sizes, air handlers, outdoor units, line sets, thermostats and notes. Opening it again in Aerion brings back the complete plan. Background drawings are not saved in the .rup.",
+  "date": "2026-12-20",
   "history": [
+    {
+      "version": "1.5.84",
+      "date": "2026-12-20",
+      "notes": "A .rup file written by Aerion now carries the whole drawing: room outlines and walls, windows, doors and skylights on their walls, registers and grilles, ducts with their sizes, air handlers, outdoor units, line sets, thermostats and notes. Opening it again in Aerion brings back the complete plan. Background drawings are not saved in the .rup."
+    },
     {
       "version": "1.5.83",
       "date": "2026-12-18",
@@ -150,11 +155,6 @@
       "version": "1.5.54",
       "date": "",
       "notes": "Plan reader: duct sizes, not lumber, steel or columns"
-    },
-    {
-      "version": "1.5.52",
-      "date": "",
-      "notes": "Rotate tool on the Layout (any angle)"
     }
   ]
 }
