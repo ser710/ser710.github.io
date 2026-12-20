@@ -1,11 +1,16 @@
 {
-  "version": "1.5.84",
-  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.84/Aerion-HVAC-Design-Studio-Setup-1.5.84.exe",
-  "sha256": "0c219afcb66e01b83abbd00b30bbbf819656da1ad8b5a7bd1af01dc9d719a93a",
-  "size": 125731244,
-  "notes": "A .rup file written by Aerion now carries the whole drawing: room outlines and walls, windows, doors and skylights on their walls, registers and grilles, ducts with their sizes, air handlers, outdoor units, line sets, thermostats and notes. Opening it again in Aerion brings back the complete plan. Background drawings are not saved in the .rup.",
+  "version": "1.5.85",
+  "url": "https://github.com/ser710/ser710.github.io/releases/download/aerion-1.5.85/Aerion-HVAC-Design-Studio-Setup-1.5.85.exe",
+  "sha256": "92cbc0aa60231d89599510378f02369ba3cddfed0c2ce466a1bfa778ca2ba803",
+  "size": 125737860,
+  "notes": "Rearrange the Dashboard: click Edit layout, drag any card to a new place, set large cards to 1/3, 1/2, 2/3 or the full row, then Lock layout. Your layout is kept on this computer; Reset layout brings back the original.",
   "date": "2026-12-20",
   "history": [
+    {
+      "version": "1.5.85",
+      "date": "2026-12-20",
+      "notes": "Rearrange the Dashboard: click Edit layout, drag any card to a new place, set large cards to 1/3, 1/2, 2/3 or the full row, then Lock layout. Your layout is kept on this computer; Reset layout brings back the original."
+    },
     {
       "version": "1.5.84",
       "date": "2026-12-20",
@@ -150,11 +155,6 @@
       "version": "1.5.55",
       "date": "",
       "notes": "Commercial airflow simulation and room pressure with plenum returns; Plan reader: several floors on one sheet are built as separate floors that stack"
-    },
-    {
-      "version": "1.5.54",
-      "date": "",
-      "notes": "Plan reader: duct sizes, not lumber, steel or columns"
     }
   ]
 }
